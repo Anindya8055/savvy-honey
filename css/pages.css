@@ -70,7 +70,8 @@
 .buybox .note{font-size:.82rem;color:var(--muted);margin-top:14px}
 .spec{width:100%;border-collapse:collapse;font-size:.94rem}.spec td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}.spec td:first-child{color:var(--muted);width:42%}
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--gutter);display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(100%);transition:transform .3s var(--ease)}
-.sticky-bar[data-show="true"]{transform:none}
+.sticky-bar{visibility:hidden}
+.sticky-bar[data-show="true"]{transform:none;visibility:visible}
 @media (max-width:860px){.sticky-bar{display:flex}}
 /* ---------- cart / checkout ---------- */
 .cart-page{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(28px,5vw,72px);padding:clamp(32px,5vw,72px) 0 clamp(72px,9vw,130px);align-items:start}

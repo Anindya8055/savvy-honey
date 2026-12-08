@@ -33,10 +33,8 @@ scenes = [
 ]
 bgs = "".join(f'<div class="bg{" on" if i == 0 else ""}">{ph(s, FS)}</div>' for i, (s, _, _) in enumerate(scenes))
 words = "".join(f'<div class="word{" on" if i == 0 else ""}" aria-hidden="true">{w}</div>' for i, (_, w, _) in enumerate(scenes))
-caps = "".join(f'<p class="scap{" on" if i == 0 else ""}"><small>{i+1:02d} / {len(scenes):02d}</small>{c}</p>' for i, (_, _, c) in enumerate(scenes))
+caps = "".join(f'<p class="scap{" on" if i == 0 else ""}"><small aria-hidden="true">{i+1:02d} / {len(scenes):02d}</small><span class="sr-only">{w} </span>{c}</p>' for i, (_, w, c) in enumerate(scenes))
 jnav = "".join(f'<li class="{"on" if i == 0 else ""}"><i>{i+1:02d}</i><span>{w.rstrip(".")}</span></li>' for i, (_, w, _) in enumerate(scenes))
-chs = ["Savvy Honey", "Shop", "The journey"]
-spine = "".join(f'<li><a href="#c{i+1}" data-ch="c{i+1}"><i>{i+1:02d}</i><span>{n}</span></a></li>' for i, n in enumerate(chs))
 
 html = f'''<!doctype html>
 <html lang="en"><head>
@@ -51,7 +49,6 @@ html = f'''<!doctype html>
 </head>
 <body data-page="home">
 <div class="progress" data-progress aria-hidden="true"></div>
-<nav class="spine" aria-label="Chapters"><ol>{spine}</ol></nav>
 <main id="main">
 
 <section class="s-hero" id="c1" data-chapter aria-label="Savvy Honey">
@@ -59,7 +56,7 @@ html = f'''<!doctype html>
   <div class="hero-prod">{prod("hero-wood", [800,1200,1536], "(max-width:860px) 180vw, 100vw", "A jar of Savvy Honey Forest Wild Honey, 500 g, on a wooden table in warm window light", 1536, 864, eager=True)}</div>
   <div class="hero-badge" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><defs><path id="bc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="58" fill="none" stroke="currentColor" stroke-opacity=".5"/><text font-size="9.4" letter-spacing="2.6" fill="currentColor"><textPath href="#bc">FOREST WILD HONEY · 500 G · NATURE, THOUGHTFULLY GATHERED ·</textPath></text><path d="M60 46l12 7v14l-12 7-12-7V53z" fill="none" stroke="currentColor"/></svg></div>
   <div class="container hero-grid"><div class="hero-copy2">
-      <p class="ch-label"><span>01</span> Forest Wild Honey · 500 g</p>
+      <p class="ch-label">Forest Wild Honey · 500 g</p>
       <h1 data-split>Savvy Honey</h1>
       <p class="tag">Nature, thoughtfully gathered.</p>
       <p class="hero-price"><span data-price></span></p>
@@ -69,8 +66,8 @@ html = f'''<!doctype html>
 
 <section class="s-jar warm" id="c2" data-chapter aria-label="Forest Wild Honey">
   <div class="container jar-grid">
-    <div class="jar-main clip">{prod("hero-wood", [800,1200,1536], "(max-width:860px) 180vw, 100vw", "Savvy Honey Forest Wild Honey jar, 500 g, on a wooden table", 1536, 864)}</div>
-    <div class="jar-copy"><p class="ch-label"><span>02</span> Shop</p>
+    <div class="jar-main">{prod("hero-wood", [800,1200,1536], "(max-width:860px) 180vw, 100vw", "Savvy Honey Forest Wild Honey jar, 500 g, on a wooden table", 1536, 864)}</div>
+    <div class="jar-copy"><p class="ch-label">Shop</p>
       <h2 data-split>Forest Wild Honey</h2>
       <p class="tag2">Nature, thoughtfully gathered.</p>
       <p class="size"><span data-size-label>500 g</span> · clear glass jar</p>

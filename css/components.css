@@ -76,3 +76,21 @@ details.acc .acc-body{padding:0 0 22px;color:var(--muted)}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.55rem;letter-spacing:-.01em;text-transform:none}
 .logo svg{flex:none}
 .nav a{letter-spacing:.14em}
+/* shared: header shop button, tap targets, size selector, panels on dark pages */
+.site-header .shop-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 24px;border:1px solid var(--forest);border-radius:999px;background:var(--forest);color:var(--ivory);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.site-header .shop-btn:hover{background:var(--forest-deep)}
+@media (max-width:520px){.site-header .shop-btn{display:none}}
+.logo{min-height:44px}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.mini-qty button{width:44px;height:44px}.line .rm{min-height:44px;padding:12px 0}
+.site-footer a{display:inline-block;padding:10px 0}
+.panel{color:var(--ink)}.panel :is(h2,strong){color:var(--ink)}
+.sizes{display:flex;gap:10px;flex-wrap:wrap;margin:1.2rem 0 0}
+.sizes button{min-width:92px;min-height:48px;padding:0 20px;background:transparent;border:1px solid currentColor;color:inherit;font:inherit;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.sizes button:hover{border-color:var(--honey)}
+.sizes button[aria-checked="true"]{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.size-ph{display:grid;place-content:center;gap:8px;text-align:center;aspect-ratio:1/1;border:1px dashed currentColor}
+.size-ph span{font-family:var(--serif);font-size:clamp(2.4rem,6vw,4.6rem)}.size-ph small{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.thumb-ph{display:grid;place-items:center;width:88px;height:88px;border:1px dashed var(--muted);font-family:var(--serif);color:var(--ink)}
+.cart-page .thumb-ph{width:110px;height:110px}
+@media (max-width:380px){.logo{font-size:1.25rem}.logo svg{width:18px;height:18px}.site-header .row{gap:8px}.header-actions{gap:0}.icon-btn{min-width:40px;padding:0 6px;letter-spacing:.1em}}

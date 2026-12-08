@@ -8,7 +8,7 @@ const headerHTML = `
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="container row">
   <a class="logo" href="index.html" aria-label="Savvy Honey — home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8l3.5 2v4L12 16l-3.5-2v-4z" fill="currentColor"/></svg><span>Savvy Honey</span></a>
-  <nav class="nav" aria-label="Primary">${nav.map(([h, t]) => `<a href="${h}" ${page && h === page + ".html" ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+  <nav class="nav" aria-label="Primary">${nav.slice(1).map(([h, t]) => `<a href="${h}" ${page && h === page + ".html" ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
   <div class="header-actions">
     <a class="shop-btn" href="product.html">Shop</a>
     <button class="icon-btn" data-open-cart aria-haspopup="dialog" aria-label="Open cart"><span>Cart</span><span class="cart-badge" data-count="0" data-cart-count>0</span></button>
@@ -91,7 +91,7 @@ renderCart(cart.summary());
 /* add-to-cart buttons (any page) */
 $$("[data-add]").forEach((b) => b.addEventListener("click", () => {
   const qtyEl = $(b.dataset.add ? `#${b.dataset.add}` : null); const q = qtyEl ? Math.max(1, parseInt(qtyEl.value || "1", 10)) : 1;
-  cart.add(q, window.SH_size || CONFIG.product.defaultSize); const old = b.textContent; b.textContent = "Added"; setTimeout(() => (b.textContent = old), 1400); window.SH_openCart();
+  cart.add(q, window.SH_size || CONFIG.product.defaultSize); const old = (b.dataset.label ||= b.textContent); b.textContent = "Added"; setTimeout(() => (b.textContent = old), 1400); window.SH_openCart();
 }));
 /* size selector + price labels */
 window.SH_size = (() => { const q = new URLSearchParams(location.search).get("size"); return CONFIG.product.sizes.some((z) => z.id === q) ? q : CONFIG.product.defaultSize; })();
@@ -106,16 +106,22 @@ const paintImages = () => $$("[data-size-image]").forEach((el) => {
   ph.hidden = ok; ph.innerHTML = `<span>${sizeOf(window.SH_size).label}</span><small>Picture of this size coming soon</small>`;
 });
 $$("[data-sizes]").forEach((g) => {
-  g.innerHTML = CONFIG.product.sizes.map((z) => `<button type="button" role="radio" aria-checked="${z.id === window.SH_size}" data-size="${z.id}">${z.label}</button>`).join("");
+  g.innerHTML = CONFIG.product.sizes.map((z) => `<button type="button" role="radio" aria-checked="${z.id === window.SH_size}" tabindex="${z.id === window.SH_size ? 0 : -1}" data-size="${z.id}">${z.label}</button>`).join("");
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-size]"); if (!b) return;
   window.SH_size = b.dataset.size;
-  $$("[data-sizes] [data-size]").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.size === window.SH_size)));
+  $$("[data-sizes] [data-size]").forEach((x) => { const on = x.dataset.size === window.SH_size; x.setAttribute("aria-checked", String(on)); x.tabIndex = on ? 0 : -1; });
   $$("[data-size-label]").forEach((x) => (x.textContent = sizeOf(window.SH_size).label));
   paintPrices(); paintImages();
   if (page === "product") { try { const u = new URL(location.href); u.searchParams.set("size", window.SH_size); history.replaceState(null, "", u); } catch {} document.title = `Forest Wild Honey, ${sizeOf(window.SH_size).label} — Savvy Honey`; }
   window.dispatchEvent(new CustomEvent("sh:size", { detail: window.SH_size }));
+});
+
+document.addEventListener("keydown", (e) => {
+  const b = e.target.closest && e.target.closest("[data-sizes] [data-size]"); if (!b) return;
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
+  e.preventDefault(); const all = $$("[data-size]", b.parentElement), n = all[(all.indexOf(b) + step + all.length) % all.length]; n.focus(); n.click();
 });
 
 /* reveal */

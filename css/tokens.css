@@ -1,7 +1,15 @@
 :root{
   --ivory:#F5ECDA; --paper:#FAF6EC; --cream:#EDE6DA; --sand:#DCCFB7;
   --forest:#1F4A33; --forest-deep:#18372B; --amber:#B87A24; --amber-ink:#8A5A14;
-  --ink:#1B2A22; --muted:#5A6156; --graphite:#202B26; --line:rgba(31,74,51,.18);
+  --ink:#1B2A22; --muted:#5A6156; --graphite:#151C14; --line:rgba(31,74,51,.18);
+  /* colour roles */
+  --dark-rgb:27,35,25;
+  --surface-dark:#1B2319; --surface-dark-2:#232D20; --surface-dark-deep:#151C14;
+  --surface-light:var(--ivory);
+  --on-dark:#F5ECDA; --on-dark-soft:#DCD6C4; --on-dark-muted:#B3BBAC;
+  --honey:#DDB168;                     /* accent on dark; --amber-ink is the accent on light */
+  --line-dark:rgba(245,236,218,.18); --line-dark-strong:rgba(245,236,218,.5);
+  --focus:var(--forest);
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Source Serif 4",Georgia,serif;
   --sans:"Noto Sans","Inter","Helvetica Neue",Arial,system-ui,sans-serif;
   --gutter:clamp(20px,4vw,56px); --max:1360px; --header-h:72px;

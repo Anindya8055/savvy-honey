@@ -45,7 +45,7 @@ if (panel) {
     $$("[data-jp-size]", panel).forEach((e) => (e.textContent = z.label));
     $$("[data-jp-price]", panel).forEach((e) => (e.textContent = money(undefined, s)));
     $("em", panel).hidden = !isDemoPrice(s);
-    shop.href = `product.html?size=${s}`;
+    shop.href = `product.html?size=${s}`; btn.setAttribute("aria-label", `Size: ${z.label}. Choose a size`);
     $$("li", list).forEach((li) => li.setAttribute("aria-selected", String(li.dataset.size === s)));
     thumb.innerHTML = hasImages(s) ? pictureHTML({ name: sizeOf(s).images[0][0], widths: [400], sizes: "48px", alt: `Savvy Honey Forest Wild Honey jar, ${z.label}`, w: 400, h: 400 }) : `<span class="jp-ph" role="img" aria-label="${z.label} jar">${z.label.replace(" ", "")}</span>`;
   };

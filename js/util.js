@@ -19,7 +19,7 @@ export function focusTrap(container) {
     if (e.key !== "Tab") return;
     const f = $$(sel, container).filter((x) => x.offsetParent !== null); if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (e.shiftKey && (document.activeElement === first || !f.includes(document.activeElement))) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
   container.addEventListener("keydown", handler); return () => container.removeEventListener("keydown", handler);

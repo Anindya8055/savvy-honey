@@ -13,6 +13,7 @@ p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--forest);color:var(--ivory);padding:10px 16px;z-index:200}
 .skip:focus{left:8px}
-:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:2px}
-.dark :focus-visible{outline-color:var(--ivory)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.dark{--focus:var(--honey)}
+.panel{--focus:var(--forest)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
