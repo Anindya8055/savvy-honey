@@ -1,0 +1,9 @@
+:root{
+  --ivory:#F5ECDA; --paper:#FAF6EC; --cream:#EDE6DA; --sand:#DCCFB7;
+  --forest:#1F4A33; --forest-deep:#18372B; --amber:#B87A24; --amber-ink:#8A5A14;
+  --ink:#1B2A22; --muted:#5A6156; --graphite:#202B26; --line:rgba(31,74,51,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Source Serif 4",Georgia,serif;
+  --sans:"Noto Sans","Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --gutter:clamp(20px,4vw,56px); --max:1360px; --header-h:72px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
