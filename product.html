@@ -2,58 +2,78 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forest Wild Honey, 500 g — Savvy Honey</title>
-<meta name="description" content="Savvy Honey Forest Wild Honey, 500 g, in a clear glass jar with a forest-green closure.">
-<link rel="stylesheet" href="css/tokens.css?v=20"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css?v=20"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/story.css?v=20">
+<meta name="description" content="Savvy Honey Forest Wild Honey in a clear glass jar with a forest-green closure.">
+<link rel="stylesheet" href="css/tokens.css?v=22"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css?v=22"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/pdp-lh.css?v=1">
 <script type="module" src="js/main.js"></script>
-<script type="module" src="js/motion.js"></script>
-<script type="module" src="js/product.js"></script>
+<script type="module" src="js/pdp-lh.js"></script>
 </head>
-<body data-page="product">
-<div class="progress" data-progress aria-hidden="true"></div>
-<main id="main"><div class="container">
-<div class="pdp">
-  <div class="gallery" role="group" aria-label="Product images">
-    <div class="gal-main" id="gal-main" tabindex="0" role="group" aria-label="Selected image; use left and right arrow keys" aria-live="polite"></div>
-    <div class="dots" id="gal-dots" aria-hidden="true"></div>
-    <div class="thumbs" id="gal-thumbs" role="group" aria-label="Choose image"></div>
-    <p class="gal-note">Pictures are AI-generated visualisations of the product.</p>
-  </div>
-  <div class="buybox">
-    <p class="eyebrow">Savvy Honey</p>
+<body data-page="product" class="lh">
+<main id="main">
+<section class="lh-hero" id="buy" aria-label="Forest Wild Honey">
+  <div class="plate"><div class="plate-in"><div class="env"><picture><source type="image/webp" srcset="assets/images/light-held/env-forest-ledge.webp"><img src="assets/images/light-held/env-forest-ledge.jpg" alt="" width="1920" height="1080"></picture></div><div class="v" data-s="250g" style="--m:1.025;--bcx:.5;--by:.7787;--bcxp:50%;--byp:77.87%;--bwp:37%;"><div class="cast"></div><div class="caustic"></div><div class="contact"></div><picture><source type="image/webp" srcset="assets/images/light-held/jar-250g.webp"><img src="assets/images/light-held/jar-250g.png" alt="Savvy Honey Forest Wild Honey, 250 g jar" width="1080" height="1080"></picture></div><div class="v on" data-s="500g" style="--m:.697;--bcx:.4926;--by:.9046;--bcxp:49.26%;--byp:90.46%;--bwp:72.6%;"><div class="cast"></div><div class="caustic"></div><div class="contact"></div><picture><source type="image/webp" srcset="assets/images/light-held/jar-500g.webp"><img src="assets/images/light-held/jar-500g.png" alt="Savvy Honey Forest Wild Honey, 500 g jar" width="1080" height="1080"></picture></div><div class="v" data-s="750g" style="--m:1;--bcx:.5;--by:.9130;--bcxp:50%;--byp:91.3%;--bwp:50.3%;"><div class="cast"></div><div class="caustic"></div><div class="contact"></div><picture><source type="image/webp" srcset="assets/images/light-held/jar-750g.webp"><img src="assets/images/light-held/jar-750g.png" alt="Savvy Honey Forest Wild Honey, 750 g jar" width="1080" height="1080"></picture></div></div></div>
+  <div class="lh-shade"></div>
+  <div class="lh-copy">
     <h1>Forest Wild Honey</h1>
-    <p class="size"><span data-size-label>500 g</span> · clear glass jar</p>
-    <p style="font-family:var(--serif);font-size:1.8rem;margin:0 0 1.2rem"><span data-price></span></p>
-    <p style="max-width:46ch">Honey in a clear glass jar with a matte forest-green closure and a plain ivory label. Nature, thoughtfully gathered.</p>
-    <div class="sizes" role="radiogroup" aria-label="Size" data-sizes style="margin-top:1.4rem"></div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin:1.6rem 0 .4rem">
+    <p class="tl">Nature, thoughtfully gathered.</p>
+    <p class="field-label" id="size-label">Weight</p>
+    <div class="sizes" role="radiogroup" aria-labelledby="size-label" data-sizes="priced"></div>
+    <p class="price-row"><span class="price" data-price></span></p>
+    <div class="buy-row2">
       <div class="qty" role="group" aria-label="Quantity"><button type="button" id="q-dec" aria-label="Decrease quantity">−</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" id="q-inc" aria-label="Increase quantity">+</button></div>
-      <button class="btn" id="add-main" data-add="qty" style="flex:1;min-width:200px">Add to cart</button>
+      <button class="btn" id="add-main" data-add="qty">Add to cart</button>
     </div>
     <p class="note">Demo store: the price shown is a placeholder, and checkout does not take payment.</p>
-    <div style="margin-top:2.4rem">
-      <details class="acc" open><summary>Specifications</summary><div class="acc-body"><table class="spec"><tbody>
-        <tr><td>Product</td><td>Forest Wild Honey</td></tr><tr><td>Net weight</td><td data-size-label>500 g</td></tr><tr><td>Container</td><td>Clear glass jar</td></tr><tr><td>Closure</td><td>Matte forest-green</td></tr><tr><td>Ingredients</td><td>Honey</td></tr><tr><td>Storage</td><td>Cool, dry cupboard, tightly closed</td></tr></tbody></table></div></details>
-      <details class="acc"><summary>Nutrition</summary><div class="acc-body"><table class="nutri" aria-label="Typical nutrition of honey per 100 g"><thead><tr><th scope="col">Typical values for honey</th><th scope="col">Per 100 g</th></tr></thead><tbody>
-<tr><th scope="row">Energy</th><td>304 kcal</td></tr><tr><th scope="row">Carbohydrate</th><td>82.4 g</td></tr><tr class="sub"><th scope="row">of which sugars</th><td>82.1 g</td></tr><tr><th scope="row">Protein</th><td>0.3 g</td></tr><tr><th scope="row">Fat</th><td>0 g</td></tr></tbody></table>
+  </div>
+  <p class="lh-credit">Pictures are AI-generated visualisations of the product.</p>
+</section>
+<section class="lh-range" aria-label="The three sizes">
+  <div class="head"><p class="eyebrow" style="color:var(--honey)">The sizes</p><h2>Three jars, one ledge.</h2><p>Shown at their relative sizes. Choose one to return to the buy controls.</p></div>
+  <div class="rplate"><div class="env"><picture><source type="image/webp" srcset="assets/images/light-held/env-forest-ledge.webp"><img src="assets/images/light-held/env-forest-ledge.jpg" alt="" width="1920" height="1080"></picture></div><div class="stage-r"><div class="v on" data-s="250g" style="--m:1.025;--bcx:.5;--by:.7787;--bcxp:50%;--byp:77.87%;--bwp:37%;"><div class="cast"></div><div class="caustic"></div><div class="contact"></div><picture><source type="image/webp" srcset="assets/images/light-held/jar-250g.webp"><img src="assets/images/light-held/jar-250g.png" alt="Savvy Honey Forest Wild Honey, 250 g jar" width="1080" height="1080"></picture></div><div class="v on" data-s="500g" style="--m:.697;--bcx:.4926;--by:.9046;--bcxp:49.26%;--byp:90.46%;--bwp:72.6%;"><div class="cast"></div><div class="caustic"></div><div class="contact"></div><picture><source type="image/webp" srcset="assets/images/light-held/jar-500g.webp"><img src="assets/images/light-held/jar-500g.png" alt="Savvy Honey Forest Wild Honey, 500 g jar" width="1080" height="1080"></picture></div><div class="v on" data-s="750g" style="--m:1;--bcx:.5;--by:.9130;--bcxp:50%;--byp:91.3%;--bwp:50.3%;"><div class="cast"></div><div class="caustic"></div><div class="contact"></div><picture><source type="image/webp" srcset="assets/images/light-held/jar-750g.webp"><img src="assets/images/light-held/jar-750g.png" alt="Savvy Honey Forest Wild Honey, 750 g jar" width="1080" height="1080"></picture></div><button class="pick" type="button" data-s="250g" aria-label="Choose 250 g"></button><button class="pick" type="button" data-s="500g" aria-label="Choose 500 g"></button><button class="pick" type="button" data-s="750g" aria-label="Choose 750 g"></button><div class="lab" data-s="250g">250 g<small data-lab="250g"></small></div><div class="lab" data-s="500g">500 g<small data-lab="500g"></small></div><div class="lab" data-s="750g">750 g<small data-lab="750g"></small></div></div></div>
+</section>
+<section class="lh-anat" id="anatomy" aria-label="The jar, part by part"><div class="pin">
+  <div class="anat-copy"><p class="eyebrow">The jar</p><h2>Clear glass, plain label.</h2>
+   <ol class="steps" id="steps">
+    <li><b>01</b><span>Closure</span><small>Matte forest-green</small></li>
+    <li><b>02</b><span>Glass</span><small>Clear glass jar</small></li>
+    <li><b>03</b><span>Label</span><small>Plain ivory: the name and weight, nothing more</small></li>
+    <li><b>04</b><span>Honey</span><small>Ingredients: honey</small></li>
+   </ol></div>
+  <div class="anat-jar" aria-hidden="true"><div class="jb" id="jb"><picture><img class="dim" id="aj-dim" alt="" width="1080" height="1080"></picture><img class="bright" id="aj-hi" alt="" width="1080" height="1080"><i class="scan" id="scan"></i></div></div>
+</div></section>
+<section class="lh-details" id="specs" aria-label="Specifications"><div class="wrap">
+  <header class="sp-head"><p class="eyebrow">Specifications</p><h2>What is in it.</h2></header>
+  <div class="sp-body">
+    <dl class="specs">
+      <div class="sp"><dt>Product</dt><dd>Forest Wild Honey</dd></div>
+      <div class="sp"><dt>Net weight</dt><dd data-size-label>500 g</dd></div>
+      <div class="sp"><dt>Container</dt><dd>Clear glass jar</dd></div>
+      <div class="sp"><dt>Closure</dt><dd>Matte forest-green</dd></div>
+      <div class="sp"><dt>Ingredients</dt><dd>Honey</dd></div>
+      <div class="sp"><dt>Storage</dt><dd>Cool, dry cupboard, tightly closed</dd></div>
+    </dl>
+    <div class="info-acc">
+      <details class="acc"><summary>Nutrition</summary><div class="acc-body"><table class="nutri" role="table" aria-label="Typical nutrition of honey per 100 g"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Typical values for honey</th><th scope="col" role="columnheader">Per 100 g</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Energy</th><td role="cell">304 kcal</td></tr><tr role="row"><th scope="row" role="rowheader">Carbohydrate</th><td role="cell">82.4 g</td></tr><tr role="row" class="sub"><th scope="row" role="rowheader">of which sugars</th><td role="cell">82.1 g</td></tr><tr role="row"><th scope="row" role="rowheader">Protein</th><td role="cell">0.3 g</td></tr><tr role="row"><th scope="row" role="rowheader">Fat</th><td role="cell">0 g</td></tr></tbody></table>
 <p class="nutri-note">General reference values for honey (USDA data). They are not laboratory results for Savvy Honey.</p></div></details>
       <details class="acc"><summary>Storage &amp; care</summary><div class="acc-body"><p>Keep the jar tightly closed in a cool, dry cupboard away from direct sunlight. Use a clean, dry spoon.</p><p>Honey can turn cloudy or grainy over time. This is crystallisation, a natural change of texture, and the honey is still fine to eat. To soften it, stand the jar, lid off, in a pan of warm (not boiling) water. Do not microwave or boil it.</p><p>Not suitable for infants under 12 months.</p></div></details>
     </div>
   </div>
-</div>
-</div>
-<section class="section cream" id="story-block"><div class="container story">
-  <div><p class="eyebrow">The idea</p><h2 data-split>Nature, thoughtfully gathered.</h2></div>
-  <div><p>Savvy Honey keeps the jar simple: clear glass so the honey is visible, a matte forest-green closure, and a label that carries the name and weight and nothing more.</p><p>We have not yet written claims about sourcing, processing or benefits, and we will not until they are confirmed.</p></div>
 </div></section>
-<section class="section" id="faq"><div class="container" style="max-width:820px">
-  <p class="eyebrow">Questions</p><h2>Questions, answered honestly.</h2>
-  <details class="acc"><summary>What is in the jar?</summary><div class="acc-body">Honey, nothing added. Net weight as selected.</div></details>
-  <details class="acc"><summary>How do I store it?</summary><div class="acc-body">In a cool, dry cupboard, tightly closed. There is no need for the fridge.</div></details>
-  <details class="acc"><summary>Why has my honey turned grainy?</summary><div class="acc-body">That is crystallisation, a natural change of texture. The honey is still fine to eat. Stand the jar, lid off, in warm (not boiling) water to soften it.</div></details>
-  <details class="acc"><summary>How is honey made?</summary><div class="acc-body">Read the general story, <a href="story.html" style="text-decoration:underline">from nectar to jar</a>.</div></details>
-  <details class="acc"><summary>Is this a real checkout?</summary><div class="acc-body">No. This is a demonstration store. No payment is taken and no personal information is collected.</div></details>
-</div></section>
+<section class="section" id="faq"><div class="container"><div class="qhead"><p class="eyebrow">Questions</p><h2>Questions, answered honestly.</h2></div><div class="qlist">
+  <details class="acc"><summary>What is in the jar?</summary><div class="acc-body"><span>Honey, nothing added. Net weight as selected.</span></div></details>
+  <details class="acc"><summary>How do I store it?</summary><div class="acc-body"><span>In a cool, dry cupboard, tightly closed. There is no need for the fridge.</span></div></details>
+  <details class="acc"><summary>Why has my honey turned grainy?</summary><div class="acc-body"><span>That is crystallisation, a natural change of texture. The honey is still fine to eat. Stand the jar, lid off, in warm (not boiling) water to soften it.</span></div></details>
+  <details class="acc"><summary>How is honey made?</summary><div class="acc-body"><span>Read the general story, <a href="story.html" style="text-decoration:underline">from nectar to jar</a>.</span></div></details>
+  <details class="acc"><summary>Is this a real checkout?</summary><div class="acc-body"><span>No. This is a demonstration store. No payment is taken and no personal information is collected.</span></div></details>
+</div></div></section>
 <div id="site-footer"></div>
 </main>
 <div class="sticky-bar" id="sticky-bar" aria-label="Quick purchase"><div><strong style="font-family:var(--serif)">Forest Wild Honey</strong><br><span data-price></span></div><button class="btn" data-add="qty">Add to cart</button></div>
+<script type="module">
+import { sizeOf, money, unitPrice } from "./js/config.js";
+document.querySelectorAll("[data-lab]").forEach(e=>e.textContent=money(unitPrice(e.dataset.lab)));
+const q=document.getElementById("qty"),clamp=()=>q.value=Math.min(10,Math.max(1,parseInt(q.value||"1",10)||1));
+document.getElementById("q-inc").onclick=()=>{q.value=+q.value+1;clamp()};document.getElementById("q-dec").onclick=()=>{q.value=+q.value-1;clamp()};q.addEventListener("change",clamp);
+const bar=document.getElementById("sticky-bar");new IntersectionObserver(([en])=>bar.dataset.show=!en.isIntersecting,{threshold:0}).observe(document.getElementById("add-main"));
+</script>
 </body></html>

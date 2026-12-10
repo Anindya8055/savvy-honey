@@ -18,12 +18,12 @@
 /* mobile menu + drawer */
 .scrim{position:fixed;inset:0;background:rgba(24,55,43,.45);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:140}
 .scrim[data-open="true"]{opacity:1;pointer-events:auto}
-.panel{position:fixed;top:0;right:0;height:100dvh;width:min(440px,100vw);background:var(--paper);z-index:150;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.panel{position:fixed;top:0;right:0;height:100dvh;width:min(440px,100vw);background:var(--ivory);box-shadow:-24px 0 60px -30px rgba(var(--dark-rgb),.5);z-index:150;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column;visibility:hidden}
 .panel[data-open="true"]{transform:none;visibility:visible}
-.panel header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
-.panel h2{font-size:1.4rem;margin:0}
-.panel .body{padding:24px;overflow:auto;flex:1}
-.panel .foot{padding:20px 24px;border-top:1px solid var(--line)}
+.panel header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 14px 28px;border-bottom:1px solid var(--line)}
+.panel h2{font-size:1.6rem;font-weight:400;margin:0}
+.panel .body{padding:4px 28px 24px;overflow:auto;flex:1}
+.panel .foot{padding:18px 28px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 @media (max-width:640px){.panel.drawer{top:auto;bottom:0;height:85dvh;width:100vw;transform:translateY(100%);border-radius:14px 14px 0 0}.panel.drawer[data-open="true"]{transform:none}}
 .menu-links{display:grid;gap:4px}
 .menu-links a{font-family:var(--serif);font-size:2rem;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -50,14 +50,26 @@ details.acc summary::after{content:"+";font-family:var(--sans);font-size:1.4rem;
 details.acc[open] summary::after{transform:rotate(45deg)}
 details.acc .acc-body{padding:0 0 22px;color:var(--muted)}
 /* cart rows */
-.line{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.line img{width:88px;height:88px;object-fit:cover;background:var(--cream)}
-.line .meta{font-size:.9rem;color:var(--muted)}
+.line{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.line img{display:block;width:96px;height:96px;object-fit:cover;background:var(--cream)}
+.li{display:grid;gap:4px;min-width:0}
+.li-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.li-name{font-family:var(--serif);font-size:1.18rem;font-weight:400;line-height:1.2;color:var(--ink)}
+.li-total{font-family:var(--serif);font-size:1.12rem;font-weight:400;white-space:nowrap;color:var(--ink)}
+.li-demo{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);margin-left:6px}
+.li-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.sum-note{font-size:.82rem;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.foot-link{text-align:center;margin:14px 0 0}
+body[data-page] .panel .link-arrow{color:var(--forest)}
+.li-demo{white-space:nowrap}
+.empty{padding:36px 0 12px}.empty-t{font-family:var(--serif);font-size:1.7rem;color:var(--ink);margin:0 0 .4em}.empty p{color:var(--muted)}.empty .btn{margin-top:14px}
+.line .meta{font-size:.88rem;color:var(--muted)}
 .line .rm{background:none;border:0;text-decoration:underline;font-size:.8rem;color:var(--muted);padding:6px 0}
-.mini-qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:8px}
+.mini-qty{display:inline-flex;align-items:center;border:1px solid rgba(31,74,51,.3);background:var(--paper)}
 .mini-qty button{width:36px;height:36px;background:none;border:0;font-size:1.1rem}
-.mini-qty span{min-width:30px;text-align:center}
-.totals{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.3rem;margin:12px 0}
+.mini-qty span{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.totals{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:1.5rem;margin:0 0 10px}
+.totals span:first-child{font-family:var(--sans);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
 /* footer */
 .site-footer{background:var(--forest-deep);color:var(--ivory);padding:80px 0 32px;margin-top:0}
 .site-footer a{text-decoration:none;opacity:.85}.site-footer a:hover{opacity:1;text-decoration:underline}
@@ -94,3 +106,18 @@ details.acc .acc-body{padding:0 0 22px;color:var(--muted)}
 .thumb-ph{display:grid;place-items:center;width:88px;height:88px;border:1px dashed var(--muted);font-family:var(--serif);color:var(--ink)}
 .cart-page .thumb-ph{width:110px;height:110px}
 @media (max-width:380px){.logo{font-size:1.25rem}.logo svg{width:18px;height:18px}.site-header .row{gap:8px}.header-actions{gap:0}.icon-btn{min-width:40px;padding:0 6px;letter-spacing:.1em}}
+/* cart drawer: "Honey Ledger" — ink-forest surface, pale-sage text, molten-honey action */
+.panel.drawer{background:var(--ink-forest);color:var(--sage);--focus:var(--molten);box-shadow:-30px 0 70px -30px rgba(0,0,0,.7)}
+.panel.drawer :is(h2,strong,.li-name,.li-total,.empty-t){color:var(--on-dark)}
+.panel.drawer header{border-bottom-color:var(--line-dark)}
+.panel.drawer .icon-btn{color:var(--sage)}
+.panel.drawer .foot{background:rgba(255,255,255,.035);border-top-color:var(--line-dark)}
+.panel.drawer .line{border-bottom-color:var(--line-dark)}
+.panel.drawer .line img,.panel.drawer .thumb-ph{background:var(--moss);color:var(--sage);border-color:var(--lichen)}
+.panel.drawer :is(.meta,.sum-note,.empty p,.rm){color:var(--lichen)}
+.panel.drawer .li-demo,.panel.drawer .totals span:first-child{color:var(--molten)}
+.panel.drawer .mini-qty{background:transparent;border-color:rgba(212,217,198,.4)}
+.panel.drawer .mini-qty :is(button,span){color:var(--sage)}
+.panel.drawer .btn{background:var(--molten);border-color:var(--molten);color:var(--ink-forest);font-weight:600}
+.panel.drawer .btn:hover{background:#D4A55F;border-color:#D4A55F}
+body[data-page] .panel.drawer .link-arrow{color:var(--sage)}

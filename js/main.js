@@ -1,6 +1,6 @@
 import { CONFIG, money, unitPrice, isDemoPrice, sizeOf, hasImages } from "./config.js";
 import * as cart from "./cart.js";
-import { $, $$, hydratePictures, focusTrap, pictureHTML, lineThumb } from "./util.js";
+import { $, $$, hydratePictures, focusTrap, pictureHTML, lineHTML } from "./util.js";
 
 const page = document.body.dataset.page || "";
 const nav = [["product.html", "Shop"], ["story.html", "Story"], ["product.html#faq", "FAQ"]];
@@ -32,7 +32,6 @@ const footerHTML = `
     <div><h4>Shop</h4><ul><li><a href="product.html">Forest Wild Honey</a></li><li><a href="cart.html">Cart</a></li><li><a href="product.html#faq">Questions</a></li></ul></div>
     <div><h4>Information</h4><ul><li><a href="story.html">From nectar to jar</a></li></ul></div>
   </div>
-  <p style="opacity:.65;font-size:.76rem;margin:28px 0 0;max-width:70ch">Demonstration store. Jar pictures are AI-generated and nature photography is stock (Pexels); neither shows real products, producers or locations. No payment is taken.</p>
 </div></footer>`;
 
 document.body.insertAdjacentHTML("afterbegin", headerHTML);
@@ -68,13 +67,11 @@ function renderCart(s) {
   $$("[data-cart-count]").forEach((b) => { b.textContent = s.count; b.dataset.count = s.count; });
   const body = $("[data-drawer-body]"), footEl = $("[data-drawer-foot]");
   if (!s.count) {
-    body.innerHTML = `<p style="font-family:var(--serif);font-size:1.5rem">Your cart is empty.</p><p style="color:var(--muted)">Add a jar of Forest Wild Honey to begin.</p>`;
+    body.innerHTML = `<div class="empty"><p class="empty-t">Your cart is empty.</p><p>Add a jar of Forest Wild Honey to begin.</p></div>`;
     footEl.innerHTML = `<a class="btn block" href="product.html">Continue shopping</a>`;
   } else {
-    body.innerHTML = s.items.map((it) => `<div class="line">${lineThumb(it.size, 88)}<div><strong style="font-family:var(--serif);font-size:1.15rem;font-weight:400">${CONFIG.product.name}</strong><div class="meta">${sizeOf(it.size).label} · ${money(unitPrice(it.size))}${isDemoPrice(it.size) ? " (demo price)" : ""}</div>
-      <div class="mini-qty"><button aria-label="Decrease quantity" data-dec="${it.id}">−</button><span aria-live="polite">${it.qty}</span><button aria-label="Increase quantity" data-inc="${it.id}">+</button></div>
-      <div><button class="rm" data-rm="${it.id}">Remove</button></div></div><strong>${money(it.qty * unitPrice(it.size))}</strong></div>`).join("");
-    footEl.innerHTML = `<div class="totals"><span>Subtotal</span><span>${money(s.subtotal)}</span></div><p style="font-size:.8rem;color:var(--muted);margin-bottom:14px">${s.items.some((i) => isDemoPrice(i.size)) ? "Demo prices. " : ""}Shipping and taxes are to be confirmed. Checkout is a demo.</p><a class="btn block" href="checkout.html">Go to checkout (demo)</a><p style="text-align:center;margin:12px 0 0"><a class="link-arrow" href="cart.html">View full cart</a></p>`;
+    body.innerHTML = s.items.map((it) => lineHTML(it, 96)).join("");
+    footEl.innerHTML = `<div class="totals"><span>Subtotal</span><span>${money(s.subtotal)}</span></div><p class="sum-note">${s.items.some((i) => isDemoPrice(i.size)) ? "Demo prices. " : ""}Shipping and taxes are to be confirmed. Checkout is a demo.</p><a class="btn block" href="checkout.html">Go to checkout (demo)</a><p class="foot-link"><a class="link-arrow" href="cart.html">View full cart</a></p>`;
   }
   if (fk) { const t = $(`[data-drawer-body] [data-${fk}="${fv}"]`) || $("#drawer-title"); t && t.focus(); }
 }
@@ -106,7 +103,7 @@ const paintImages = () => $$("[data-size-image]").forEach((el) => {
   ph.hidden = ok; ph.innerHTML = `<span>${sizeOf(window.SH_size).label}</span><small>Picture of this size coming soon</small>`;
 });
 $$("[data-sizes]").forEach((g) => {
-  g.innerHTML = CONFIG.product.sizes.map((z) => `<button type="button" role="radio" aria-checked="${z.id === window.SH_size}" tabindex="${z.id === window.SH_size ? 0 : -1}" data-size="${z.id}">${z.label}</button>`).join("");
+  g.innerHTML = CONFIG.product.sizes.map((z) => `<button type="button" role="radio" aria-checked="${z.id === window.SH_size}" tabindex="${z.id === window.SH_size ? 0 : -1}" data-size="${z.id}"><span>${z.label}</span>${g.dataset.sizes === "priced" ? `<small>${money(z.amount ?? z.demoAmount)}</small>` : ""}</button>`).join("");
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-size]"); if (!b) return;

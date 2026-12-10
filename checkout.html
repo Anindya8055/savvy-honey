@@ -3,17 +3,40 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout (demo) — Savvy Honey</title>
 <meta name="description" content="Demonstration checkout. No payment is taken.">
-<link rel="stylesheet" href="css/tokens.css?v=20"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css?v=20"><link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/tokens.css?v=22"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css?v=22"><link rel="stylesheet" href="css/pages.css">
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/motion.js"></script>
 <script type="module" src="js/checkout.js"></script>
 </head>
 <body data-page="checkout">
 <main id="main"><div class="container">
-<div class="page-head"><p class="eyebrow">Checkout</p><h1>Checkout is a demonstration</h1></div>
-<div class="cart-page"><div>
-  <div class="notice"><strong>No payment is taken.</strong> This store is not connected to a payment provider or order system, so it cannot place an order. For that reason this page has no payment or personal-details fields.</div>
-  <p>When the business confirms its payment provider, delivery areas and charges, a real checkout can be connected here. Until then, you can review what would be ordered.</p>
-  <p style="margin-top:24px"><a class="btn ghost" href="cart.html">Back to cart</a> <a class="btn" href="product.html" style="margin-left:8px">Continue shopping</a></p>
+<div class="page-head"><p class="eyebrow">Checkout</p><h1>Checkout</h1></div>
+<div class="co-demo" role="note"><strong>Demo checkout — payment and delivery are not connected.</strong> <span>No payment is taken, no order is placed and no delivery is arranged. What you type stays in this page and is not sent anywhere.</span></div>
+<div class="cart-page co-page"><div id="co-main">
+  <form id="co-form" novalidate aria-label="Delivery details">
+    <div id="co-errors" class="co-errors" role="alert" tabindex="-1" hidden></div>
+    <fieldset><legend>Contact</legend>
+      <div class="field"><label for="f-name">Full name <span class="req">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true"><p class="err" id="e-name" hidden></p></div>
+      <div class="field"><label for="f-phone">Phone number <span class="req">(required)</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="h-phone"><p class="hint" id="h-phone">For example 01XXXXXXXXX or +8801XXXXXXXXX.</p><p class="err" id="e-phone" hidden></p></div>
+      <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"><p class="err" id="e-email" hidden></p></div>
+    </fieldset>
+    <fieldset><legend>Delivery</legend>
+      <div class="field"><label for="f-address">Full delivery address <span class="req">(required)</span></label><textarea id="f-address" name="address" rows="3" autocomplete="street-address" required aria-required="true"></textarea><p class="err" id="e-address" hidden></p></div>
+      <div class="field"><label for="f-area">Area or city <span class="req">(required)</span></label><input id="f-area" name="area" type="text" autocomplete="address-level2" required aria-required="true"><p class="err" id="e-area" hidden></p></div>
+      <div class="field"><label for="f-notes">Delivery instructions <span class="opt">(optional)</span></label><textarea id="f-notes" name="notes" rows="2"></textarea></div>
+    </fieldset>
+    <p class="btn-row"><button class="btn" type="submit">Complete demo checkout</button><a class="btn ghost" href="cart.html">Back to cart</a></p>
+    <p class="co-fine">Submitting this form only shows a demonstration screen. Shipping and taxes are not calculated.</p>
+  </form>
+  <section id="co-done" tabindex="-1" aria-labelledby="co-done-t" hidden>
+    <h2 id="co-done-t">Demo checkout complete</h2>
+    <p>No real order was placed, no payment was taken, and no delivery was arranged. Your cart has been kept exactly as it was.</p>
+    <p class="btn-row"><a class="btn" href="cart.html">Back to cart</a><a class="btn ghost" href="product.html">Continue shopping</a></p>
+  </section>
+  <section id="co-empty" aria-labelledby="co-empty-t" hidden>
+    <h2 id="co-empty-t">There is nothing to review yet.</h2>
+    <p>Your cart is empty, so there is no order to check out.</p>
+    <p class="btn-row"><a class="btn" href="product.html">Shop Forest Wild Honey</a></p>
+  </section>
 </div><aside class="summary" id="co-summary" aria-label="Order summary"></aside></div>
 </div><div id="site-footer"></div></main></body></html>

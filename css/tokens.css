@@ -9,6 +9,8 @@
   --on-dark:#F5ECDA; --on-dark-soft:#DCD6C4; --on-dark-muted:#B3BBAC;
   --honey:#DDB168;                     /* accent on dark; --amber-ink is the accent on light */
   --line-dark:rgba(245,236,218,.18); --line-dark-strong:rgba(245,236,218,.5);
+  /* Forest Reserve: commerce palette */
+  --ink-forest:#17231B; --moss:#384333; --lichen:#A7AE97; --sage:#D4D9C6; --molten:#C3944B; --bark:#292B23;
   --focus:var(--forest);
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Source Serif 4",Georgia,serif;
   --sans:"Noto Sans","Inter","Helvetica Neue",Arial,system-ui,sans-serif;

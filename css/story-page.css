@@ -1,0 +1,45 @@
+/* Story: five full-screen chapters that slide over one another */
+body[data-page="story"]{background:var(--surface-dark);color:var(--on-dark)}
+.tale-ph{position:absolute;inset:0}
+.tale-ph picture{display:block;width:100%;height:100%}
+.tale-ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(.9)}
+.tale-hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
+.tale-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,18,.45),rgba(20,28,18,.25) 40%,var(--surface-dark))}
+.tale-hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter) clamp(32px,7vh,80px)}
+.tale-kicker{display:flex;align-items:center;gap:14px;margin:0 0 16px;font:600 .74rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--honey)}
+.tale-kicker::before{content:"";width:36px;height:1px;background:currentColor}
+.tale-hero h1{font:400 clamp(3.4rem,12vw,12rem)/.9 var(--serif);letter-spacing:-.035em;color:var(--on-dark);margin:0 0 .18em}
+.tale-hero h1 em{display:block;color:var(--honey);padding-left:.6em}
+.tale-sub{font:italic 400 clamp(1.15rem,2vw,1.7rem)/1.4 var(--serif);margin:0 0 28px}
+.tale-cue{display:inline-flex;align-items:center;gap:12px;color:var(--on-dark);font:600 .7rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;min-height:44px}
+.tale-cue i{width:56px;height:1px;background:var(--honey)}
+.tale{position:relative}
+.tale-ch{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 -30px 60px -10px rgba(0,0,0,.6);border-radius:28px 28px 0 0;background:var(--surface-dark)}
+.tale-ch::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,18,.8),rgba(20,28,18,.15) 65%),linear-gradient(180deg,transparent 50%,rgba(20,28,18,.75))}
+.tale-ch.flip{justify-content:flex-end}
+.tale-ch.flip::after{background:linear-gradient(270deg,rgba(20,28,18,.8),rgba(20,28,18,.15) 65%),linear-gradient(180deg,transparent 50%,rgba(20,28,18,.75))}
+.tale-num{position:absolute;z-index:1;top:calc(var(--header-h) - 20px);right:var(--gutter);font:italic 400 clamp(9rem,30vw,26rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px rgba(221,177,104,.65);pointer-events:none}
+.tale-ch.flip .tale-num{right:auto;left:var(--gutter)}
+.tale-card{position:relative;z-index:2;width:min(600px,calc(100% - 2*var(--gutter)));margin:0 var(--gutter) clamp(24px,7vh,80px);padding:clamp(22px,3vw,42px);background:rgba(23,35,27,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(221,177,104,.28);border-radius:18px}
+.tale-card h2{font:400 clamp(1.9rem,3.8vw,3.4rem)/1.05 var(--serif);letter-spacing:-.02em;color:var(--on-dark);margin:0 0 .5em}
+.tale-card p{color:var(--on-dark-soft);font-size:1.05rem;line-height:1.65;margin:0}
+.tale-card .tale-cap{margin-top:18px;padding-top:14px;border-top:1px solid rgba(245,236,218,.18);font:italic 400 1rem/1.4 var(--serif);color:var(--honey)}
+/* chapter rail */
+.tale-rail{position:sticky;top:50svh;height:0;z-index:5;display:flex;flex-direction:column;align-items:flex-end;padding-right:18px;transform:translateY(-80px)}
+.tale-rail a{display:flex;align-items:center;gap:10px;min-height:32px;color:var(--on-dark);text-decoration:none;font:600 .66rem var(--sans);letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.tale-rail a::after{content:"";width:18px;height:2px;background:currentColor;opacity:.55;transition:width .3s,opacity .3s}
+.tale-rail span{opacity:0;transition:opacity .25s}
+.tale-rail a:hover span,.tale-rail a:focus-visible span,.tale-rail a[aria-current] span{opacity:1}
+.tale-rail a[aria-current]{color:var(--honey)}.tale-rail a[aria-current]::after{width:42px;opacity:1}
+.tale-end{position:relative;text-align:center;padding:clamp(72px,10vw,140px) var(--gutter);background:radial-gradient(ellipse 50% 70% at 50% 100%,rgba(221,177,104,.22),transparent 70%),var(--forest-deep)}
+.tale-end p{max-width:52ch;margin:0 auto;color:var(--on-dark-soft)}
+.tale-end .btn{background:var(--ivory);color:var(--forest-deep);border-color:var(--ivory)}
+@media (max-width:900px){
+ .tale-rail{display:none}
+ .tale-num{font-size:9rem}
+ .tale-card{width:auto;margin:0 12px 12px;padding:22px 20px}
+ .tale-card h2{font-size:1.8rem}.tale-card p{font-size:.96rem;line-height:1.55}
+ .tale-ch::after,.tale-ch.flip::after{background:linear-gradient(180deg,rgba(20,28,18,.25),rgba(20,28,18,.1) 40%,rgba(20,28,18,.7))}
+}
+/* short screens: let the chapters scroll normally so no text is ever cut off */
+@media (max-height:640px){.tale-ch{position:relative;height:auto;min-height:100svh;padding-top:140px}}

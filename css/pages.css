@@ -74,11 +74,16 @@
 .sticky-bar[data-show="true"]{transform:none;visibility:visible}
 @media (max-width:860px){.sticky-bar{display:flex}}
 /* ---------- cart / checkout ---------- */
-.cart-page{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(28px,5vw,72px);padding:clamp(32px,5vw,72px) 0 clamp(72px,9vw,130px);align-items:start}
-.summary{background:var(--cream);padding:28px}
-.cart-page .line{grid-template-columns:110px 1fr auto}.cart-page .line img{width:110px;height:110px}
-@media (max-width:860px){.cart-page{grid-template-columns:1fr}.cart-page .line{grid-template-columns:80px 1fr auto}.cart-page .line img{width:80px;height:80px}}
+.cart-page{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(28px,5vw,72px);padding:clamp(20px,3vw,40px) 0 clamp(72px,9vw,130px);align-items:start}
+.summary{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--amber-ink);padding:28px;position:sticky;top:calc(var(--header-h) + 24px)}
+.summary h2{font-size:1.5rem;font-weight:400;margin:0 0 .8em}
+.summary .btn{margin-top:4px;padding:0 14px;letter-spacing:.14em;text-align:center}
+.cart-page .line{grid-template-columns:120px 1fr;gap:24px;padding:28px 0}.cart-page .line img,.cart-page .thumb-ph{width:120px;height:120px}.cart-page .li-name{font-size:1.4rem}.cart-page .li-total{font-size:1.3rem}.cart-page .cont{margin:24px 0 0}
+.cart-page .line:first-of-type{border-top:1px solid var(--line)}
+@media (max-width:860px){.cart-page{grid-template-columns:1fr}.summary{position:static}.cart-page .line{grid-template-columns:88px 1fr;gap:16px;padding:22px 0}.cart-page .line img,.cart-page .thumb-ph{width:88px;height:88px}.cart-page .li-name{font-size:1.2rem}}
 .notice{border:1px solid var(--amber-ink);background:#FBF1DD;padding:18px 20px;margin-bottom:24px;font-size:.95rem}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media (max-width:480px){.btn-row .btn{flex:1 1 100%}}
 .page-head{padding:clamp(40px,6vw,88px) 0 0}
 
 /* ---------- Awwwards-style layer ---------- */
@@ -116,3 +121,69 @@
   .motion .hscroll .track{will-change:transform}
 }
 @media (max-width:860px){.hscroll .track{overflow-x:auto;scroll-snap-type:x mandatory}.hscroll figure{flex-basis:78%;scroll-snap-align:start}.hscroll .prog{display:none}}
+
+/* ---------- cart page: "Botanical Ledger" (lichen stone, ink-forest summary) ---------- */
+body[data-page="cart"]{background:var(--lichen);color:var(--ink-forest);--focus:var(--ink-forest)}
+body[data-page="cart"] :is(.eyebrow){color:var(--bark)}
+body[data-page="cart"] .page-head h1{color:var(--ink-forest);font-size:clamp(2.6rem,5.4vw,4.8rem)}
+body[data-page="cart"] .notice{background:rgba(23,35,27,.07);border:1px solid rgba(23,35,27,.4);color:var(--ink-forest)}
+body[data-page="cart"] #cart-lines .line{border-bottom-color:rgba(23,35,27,.22)}
+body[data-page="cart"] .cart-page .line:first-of-type{border-top-color:rgba(23,35,27,.22)}
+body[data-page="cart"] .line img,body[data-page="cart"] .thumb-ph{background:var(--moss)}
+body[data-page="cart"] :is(.line .meta,.line .rm,.li-demo){color:var(--bark)}
+body[data-page="cart"] :is(.li-name,.li-total){color:var(--ink-forest)}
+body[data-page="cart"] .mini-qty{background:rgba(255,255,255,.28);border-color:rgba(23,35,27,.42)}
+body[data-page="cart"] .link-arrow{color:var(--ink-forest)}
+body[data-page="cart"] .empty-t{color:var(--ink-forest)}body[data-page="cart"] .empty p{color:var(--bark)}
+/* ink-forest summary, shared by cart and checkout */
+body:is([data-page="cart"],[data-page="checkout"]) .summary{background:var(--ink-forest);color:var(--sage);border:0;border-top:3px solid var(--molten);--focus:var(--molten)}
+body:is([data-page="cart"],[data-page="checkout"]) .summary :is(h2,strong,.totals){color:var(--on-dark)}
+body:is([data-page="cart"],[data-page="checkout"]) .summary .sum-note{color:var(--lichen)}
+body:is([data-page="cart"],[data-page="checkout"]) .summary .totals span:first-child{color:var(--molten)}
+body:is([data-page="cart"],[data-page="checkout"]) .summary .btn{background:var(--molten);border-color:var(--molten);color:var(--ink-forest);font-weight:600}
+body:is([data-page="cart"],[data-page="checkout"]) .summary .btn:hover{background:#D4A55F;border-color:#D4A55F}
+/* header on these pages is part of the page surface */
+body:is([data-page="cart"],[data-page="checkout"]) .site-header{backdrop-filter:none;border-bottom:1px solid rgba(23,35,27,.16)}
+body[data-page="cart"] .site-header{background:var(--lichen)}
+body[data-page="checkout"] .site-header{background:var(--sage)}
+body:is([data-page="cart"],[data-page="checkout"]) .site-header :is(.logo,.nav a,.icon-btn){color:var(--ink-forest)}
+body:is([data-page="cart"],[data-page="checkout"]) .site-header .shop-btn{background:var(--ink-forest);border-color:var(--ink-forest);color:var(--sage)}
+body:is([data-page="cart"],[data-page="checkout"]) .site-header .cart-badge{background:var(--ink-forest);color:var(--sage)}
+body:is([data-page="cart"],[data-page="checkout"]) .site-header .cart-badge[data-count="0"]{background:transparent;color:var(--ink-forest);border:1px solid rgba(23,35,27,.4)}
+body:is([data-page="cart"],[data-page="checkout"]) .cart-page .btn:not(.ghost):not(.summary .btn){background:var(--ink-forest);border-color:var(--ink-forest);color:var(--sage)}
+body:is([data-page="cart"],[data-page="checkout"]) .btn.ghost{color:var(--ink-forest);border-color:var(--ink-forest)}
+body:is([data-page="cart"],[data-page="checkout"]) .btn.ghost:hover{background:var(--ink-forest);color:var(--sage)}
+
+/* ---------- checkout: "The Order Room" (pale sage, ink-forest summary) ---------- */
+body[data-page="checkout"]{background:var(--sage);color:var(--ink-forest);--focus:var(--ink-forest)}
+body[data-page="checkout"] .eyebrow{color:var(--bark)}
+body[data-page="checkout"] .page-head h1{font-size:clamp(2.6rem,5.4vw,4.8rem);color:var(--ink-forest)}
+.co-demo{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;border:1px solid var(--ink-forest);border-left-width:6px;border-left-color:var(--molten);background:rgba(23,35,27,.06);padding:16px 20px;margin:28px 0 0;font-size:.96rem;max-width:880px}
+.co-demo strong{font-weight:600}
+.co-page{padding-top:clamp(24px,3vw,40px)}
+#co-form fieldset{border:0;border-top:1px solid rgba(23,35,27,.3);padding:22px 0 8px;margin:0 0 18px;min-width:0}
+#co-form legend{font-family:var(--serif);font-size:1.6rem;padding:0 14px 0 0;float:left;width:100%;margin-bottom:14px}
+#co-form legend+*{clear:both}
+.field{margin:0 0 18px}
+.field label{display:block;font-size:.9rem;font-weight:500;margin-bottom:6px}
+.field .req,.field .opt{font-weight:400;color:var(--bark);font-size:.82rem}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid rgba(23,35,27,.5);border-radius:2px;background:rgba(255,255,255,.55);color:var(--ink-forest);font:inherit;font-size:1rem}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--ink-forest);outline-offset:2px;background:#fff}
+.field [aria-invalid="true"]{border-color:#8B2E1F;border-width:2px}
+.hint{font-size:.82rem;color:var(--bark);margin:6px 0 0}
+.err{font-size:.86rem;color:#8B2E1F;font-weight:500;margin:6px 0 0}
+.co-errors{border:2px solid #8B2E1F;background:#F3E3DD;color:#5E1D12;padding:16px 20px;margin:0 0 22px}
+.co-errors ul{margin:8px 0 0;padding-left:20px}.co-errors a{color:#5E1D12}
+.co-fine{font-size:.84rem;color:var(--bark);margin-top:14px}
+#co-done,#co-empty{padding:12px 0 24px;max-width:560px}
+#co-done h2,#co-empty h2{font-size:clamp(2rem,3.6vw,3rem)}
+#co-done:focus{outline:none}
+.co-lines{list-style:none;margin:0 0 6px;padding:0}
+.co-line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-dark)}
+.co-line img,.co-line .thumb-ph{width:64px;height:64px;object-fit:cover;background:var(--moss)}
+.co-line div{display:grid;gap:2px;min-width:0}.co-line span{font-size:.84rem;color:var(--lichen)}
+.co-lt{font-weight:500;white-space:nowrap}
+body[data-page="checkout"] .summary .totals{margin-top:16px}
+body[data-page="checkout"] .btn-row .btn{min-height:54px}
+@media (max-width:860px){.co-demo{padding:14px 16px}body[data-page="checkout"] .summary{order:-1}body:is([data-page="cart"],[data-page="checkout"]) .summary{position:static}}

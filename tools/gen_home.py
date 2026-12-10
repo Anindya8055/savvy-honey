@@ -66,7 +66,7 @@ html = f'''<!doctype html>
 
 <section class="s-jar warm" id="c2" data-chapter aria-label="Forest Wild Honey">
   <div class="container jar-grid">
-    <div class="jar-main">{prod("hero-wood", [800,1200,1536], "(max-width:860px) 180vw, 100vw", "Savvy Honey Forest Wild Honey jar, 500 g, on a wooden table", 1536, 864)}</div>
+    <div class="jar-main">{prod("photo-500g-angle", [400,800,1080], "(max-width:860px) 100vw, 55vw", "Savvy Honey Forest Wild Honey jar, 500 g, seen at an angle on a wooden table", 1080, 1080)}</div>
     <div class="jar-copy"><p class="ch-label">Shop</p>
       <h2 data-split>Forest Wild Honey</h2>
       <p class="tag2">Nature, thoughtfully gathered.</p>

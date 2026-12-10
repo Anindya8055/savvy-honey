@@ -25,9 +25,17 @@ export function focusTrap(container) {
   container.addEventListener("keydown", handler); return () => container.removeEventListener("keydown", handler);
 }
 
-import { hasImages, sizeOf } from "./config.js";
+import { CONFIG, hasImages, sizeOf, unitPrice, isDemoPrice, money } from "./config.js";
 /** Cart/drawer thumbnail: the matching jar if verified, otherwise a neutral placeholder (never another size's jar). */
 export function lineThumb(size, px) {
   if (hasImages(size)) return pictureHTML({ name: sizeOf(size).images[0][0], widths: [400], sizes: px + "px", alt: `Savvy Honey Forest Wild Honey jar, ${sizeOf(size).label}`, w: 400, h: 400 });
   return `<div class="thumb-ph" role="img" aria-label="${sizeOf(size).label} jar, picture coming soon">${sizeOf(size).label}</div>`;
+}
+
+/** One cart row, shared by the drawer and the cart page. Keeps data-inc / data-dec / data-rm hooks. */
+export function lineHTML(it, px) {
+  const z = sizeOf(it.size);
+  return `<div class="line">${lineThumb(it.size, px)}<div class="li"><div class="li-top"><strong class="li-name">${CONFIG.product.name}</strong><strong class="li-total">${money(it.qty * unitPrice(it.size))}</strong></div>
+    <div class="meta">${z.label} · ${money(unitPrice(it.size))} each${isDemoPrice(it.size) ? " <span class=\"li-demo\">demo price</span>" : ""}</div>
+    <div class="li-ctl"><div class="mini-qty"><button aria-label="Decrease quantity" data-dec="${it.id}">−</button><span aria-live="polite">${it.qty}</span><button aria-label="Increase quantity" data-inc="${it.id}">+</button></div><button class="rm" data-rm="${it.id}">Remove</button></div></div></div>`;
 }
