@@ -5,20 +5,20 @@ A demonstration brand site and store: photography-led homepage, product page wit
 
 **Live:** https://anindya8055.github.io/savvy-honey/
 
-![Homepage](docs/home.png)
+![Homepage](docs/home-v2.png)
 
 ### Product page
-![Product page](docs/product.png)
+![Product page](docs/product-v2.png)
 
-![Three sizes shown together](docs/sizes.png)
+![Three sizes shown together](docs/sizes-v2.png)
 
-![Specifications](docs/details.png)
+![Specifications](docs/details-v2.png)
 
 ### Story page
-![Story page](docs/story.png)
+![Story page](docs/story-v2.png)
 
 ### Mobile
-<img src="docs/mobile.png" alt="Mobile product page" width="260"> <img src="docs/mobile-story.png" alt="Mobile story page" width="260">
+<img src="docs/mobile-v2.png" alt="Mobile product page" width="260"> <img src="docs/mobile-story-v2.png" alt="Mobile story page" width="260">
 
 ## What is in it
 - Homepage: hero, shop section, four-scene scroll journey with a floating purchase bar
